@@ -1,5 +1,5 @@
 텔리님 ONEPLUS 3T에
-디토님 OPKR OPKR C2-test 231121까지 업데이트
+디토님 OPKR C2-test 231121까지 업데이트
 
 https://smiskol.com/fork/kirikill/opkr_eon
 
