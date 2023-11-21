@@ -207,6 +207,9 @@ static void update_state(UIState *s) {
     scene.ctrl_speed = scene.controls_state.getSafetySpeed();
     scene.desired_angle_steers = scene.controls_state.getSteeringAngleDesiredDeg();
     scene.gap_by_speed_on = scene.controls_state.getGapBySpeedOn();
+    if (sm.frame % (UI_FREQ / 2) == 0) {
+      scene.steer = scene.controls_state.getSteer();
+    }
   }
   if (sm.updated("carState")) {
     scene.car_state = sm["carState"].getCarState();
@@ -244,6 +247,9 @@ static void update_state(UIState *s) {
     scene.engine_rpm = cs_data.getEngineRpm();
     scene.gear_step = cs_data.getGearStep();
     scene.charge_meter = cs_data.getChargeMeter();
+    if (sm.frame % UI_FREQ == 0) {
+      scene.steering_torque = cs_data.getSteeringTorque();
+    }
   }
 
   if (sm.updated("liveParameters")) {
@@ -644,6 +650,7 @@ static void update_status(UIState *s) {
     s->scene.do_not_disturb_mode = std::stoi(params.get("DoNotDisturbMode"));
     s->scene.depart_chime_at_resume = params.getBool("DepartChimeAtResume");
     s->scene.OPKR_Debug = params.getBool("OPKRDebug");
+    s->scene.steer_max = std::stoi(params.get("SteerMaxAdj"));
 
     if (s->scene.autoScreenOff > 0) {
       s->scene.nTime = s->scene.autoScreenOff * 60 * UI_FREQ;

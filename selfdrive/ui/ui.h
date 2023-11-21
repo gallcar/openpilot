@@ -250,6 +250,7 @@ typedef struct UIScene {
   bool cal_view = false;
   float ctrl_speed;
   float accel;
+  float steer;
   bool animated_rpm;
   int max_animated_rpm;
   bool stop_line;
@@ -260,6 +261,8 @@ typedef struct UIScene {
   bool depart_chime_at_resume;
   int comma_stock_ui;
   bool OPKR_Debug;
+  float steering_torque;
+  int steer_max;
 
   cereal::DeviceState::Reader deviceState;
   cereal::CarState::Reader car_state;
