@@ -85,7 +85,7 @@ class CarState(CarStateBase):
   def cruise_speed_button(self):
     self.sm.update(0)
     set_speed_kph = self.cruise_set_speed_kph
-    if 1 < round(self.sm['controlsState'].vCruise) < 255:
+    if 0 < round(self.sm['controlsState'].vCruise) < 255:
       set_speed_kph = round(self.sm['controlsState'].vCruise)
 
     if self.cruise_buttons:
@@ -110,13 +110,10 @@ class CarState(CarStateBase):
           return None
         elif not self.prev_acc_set_btn: # first scc active
           self.prev_acc_set_btn = self.acc_active
-          if self.cruise_buttons == Buttons.SET_DECEL:
-            self.cruise_set_speed_kph = max(int(round(self.clu_Vanz)), (30 if not self.is_set_speed_in_mph else 20))
-          elif self.cruise_buttons == Buttons.RES_ACCEL:
-            self.cruise_set_speed_kph = max(set_speed_kph, int(round(self.clu_Vanz)), (30 if not self.is_set_speed_in_mph else 20))
+          self.cruise_set_speed_kph = self.VSetDis
           return self.cruise_set_speed_kph
 
-      elif self.cruise_buttons == Buttons.RES_ACCEL and not self.cruiseState_standstill:   # up 
+      if self.cruise_buttons == Buttons.RES_ACCEL and not self.cruiseState_standstill:   # up 
         if self.set_spd_five:
           set_speed_kph += 5
           if set_speed_kph % 5 != 0:
@@ -346,7 +343,7 @@ class CarState(CarStateBase):
       ret.gearStep = 0
     elif self.CP.carFingerprint in FEATURES["use_elect_gears"]:
       if self.CP.carFingerprint == CAR.NEXO_FE:
-        gear = cp.vl["EMS20"]["Elect_Gear_Shifter_NEXO"] # NEXO gear by multikyd
+        gear = cp.vl["ELECT_GEAR"]["Elect_Gear_Shifter_NEXO"] # NEXO's gear info from neokii. If someone can send me a cabana, I will find more clear info.
       else:
         gear = cp.vl["ELECT_GEAR"]["Elect_Gear_Shifter"]
       ret.gearStep = cp.vl["ELECT_GEAR"]["Elect_Gear_Step"] # opkr
@@ -609,13 +606,11 @@ class CarState(CarStateBase):
     elif CP.carFingerprint in FEATURES["use_elect_gears"]:
       signals += [
         ("Elect_Gear_Shifter", "ELECT_GEAR"),
+        ("Elect_Gear_Shifter_NEXO", "ELECT_GEAR"),
         ("Elect_Gear_Step", "ELECT_GEAR"),
         ("Elect_Motor_Speed", "ELECT_GEAR")
       ]
       checks += [("ELECT_GEAR", 20)]
-      if CP.carFingerprint == CAR.NEXO_FE:
-        signals += [("Elect_Gear_Shifter_NEXO", "EMS20")]
-        checks += [("EMS20", 20)]
     else:
       signals += [
         ("CF_Lvr_Gear", "LVR12"),
