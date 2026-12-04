@@ -352,7 +352,7 @@ void HomeWindow::mousePressEvent(QMouseEvent* e)
       if (QUIState::ui_state.scene.navi_select == 1) {
         QProcess::execute("am start com.mnsoft.mappyobn/com.mnsoft.mappy.MainActivity");
       } else if (QUIState::ui_state.scene.navi_select == 2) {
-        QProcess::execute("am start com.thinkware.inaviair/com.thinkware.inaviair.UIActivity");
+        QProcess::execute("am start com.mnsoft.mappyobn/com.mnsoft.offboardnavi.intro.MappyIntroActivity");
       } else if (QUIState::ui_state.scene.navi_select == 3) {
         QProcess::execute("am start com.waze/com.waze.MainActivity");
       }
@@ -364,7 +364,7 @@ void HomeWindow::mousePressEvent(QMouseEvent* e)
       if (QUIState::ui_state.scene.navi_select == 1) {
         QProcess::execute("pkill com.mnsoft.mappyobn");
       } else if (QUIState::ui_state.scene.navi_select == 2) {
-        QProcess::execute("pkill com.thinkware.inaviair");
+        QProcess::execute("pkill com.mnsoft.mappyobn");
       } else if (QUIState::ui_state.scene.navi_select == 3) {
         QProcess::execute("pkill com.waze");
       }
@@ -409,7 +409,7 @@ void HomeWindow::mousePressEvent(QMouseEvent* e)
     if (QUIState::ui_state.scene.navi_select == 1) {
       QProcess::execute("am start --activity-task-on-home com.mnsoft.mappyobn/com.mnsoft.mappy.MainActivity");
     } else if (QUIState::ui_state.scene.navi_select == 2) {
-      QProcess::execute("am start --activity-task-on-home com.thinkware.inaviair/com.thinkware.inaviair.UIActivity");
+      QProcess::execute("am start --activity-task-on-home com.mnsoft.mappyobn/com.mnsoft.offboardnavi.intro.MappyIntroActivity");
     } else if (QUIState::ui_state.scene.navi_select == 3) {
       QProcess::execute("am start --activity-task-on-home com.waze/com.waze.MainActivity");
     }

@@ -543,7 +543,7 @@ static void update_status(UIState *s) {
       if (s->scene.navi_select == 1) {
         system("am start com.mnsoft.mappyobn/com.mnsoft.mappy.MainActivity");
       } else if (s->scene.navi_select == 2) {
-        system("am start com.thinkware.inaviair/com.thinkware.inaviair.UIActivity");
+        system("am start com.mnsoft.mappyobn/com.mnsoft.offboardnavi.intro.MappyIntroActivity");
       } else if (s->scene.navi_select == 3) {
         system("am start com.waze/com.waze.MainActivity");
       }
